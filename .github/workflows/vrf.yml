@@ -22,6 +22,7 @@ on:
       - 'block.c'
       - 'scripts/vrf_benchmark.sh'
       - 'scripts/vrf_qtest_benchmark.sh'
+      - '.github/workflows/vrf.yml'
   pull_request:
     paths:
       - 'include/qemu/vrf.h'
@@ -43,6 +44,7 @@ on:
       - 'block.c'
       - 'scripts/vrf_benchmark.sh'
       - 'scripts/vrf_qtest_benchmark.sh'
+      - '.github/workflows/vrf.yml'
 
 jobs:
   unit:
