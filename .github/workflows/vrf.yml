@@ -57,6 +57,7 @@ jobs:
           python-version: '3.x'
       - run: pip install meson
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libglib2.0-dev libpixman-1-dev
+      - run: ln -s build/pyvenv pyvenv
       - run: bash configure --target-list=x86_64-softmmu --disable-docs --disable-gtk --disable-sdl --disable-werror
       - run: meson compile -C build tests/unit/test-vrf
       - run: meson test -C build test-vrf --print-errorlogs
