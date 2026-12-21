@@ -56,7 +56,7 @@ GNUmakefile: ;
 
 EOF
     cd build
-    exec "$source_path/configure" "$@"
+    exec bash "$source_path/configure" "$@"
 fi
 
 # Temporary directory used for files created while
