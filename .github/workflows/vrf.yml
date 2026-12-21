@@ -53,7 +53,7 @@ jobs:
         with:
           python-version: '3.x'
       - run: pip install meson
-      - run: ./configure --target-list=x86_64-softmmu --disable-docs --disable-gtk --disable-sdl --disable-werror
+      - run: bash configure --target-list=x86_64-softmmu --disable-docs --disable-gtk --disable-sdl --disable-werror
       - run: meson compile -C build tests/unit/test-vrf
       - run: meson test -C build test-vrf --print-errorlogs
       - run: meson compile -C build tests/qtest/device-introspect-test
