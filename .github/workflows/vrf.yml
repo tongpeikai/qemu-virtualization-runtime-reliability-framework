@@ -1,6 +1,7 @@
 name: VRF focused checks
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'include/qemu/vrf.h'
