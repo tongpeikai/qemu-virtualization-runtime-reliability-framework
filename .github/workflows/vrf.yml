@@ -1,0 +1,67 @@
+name: VRF focused checks
+
+on:
+  push:
+    paths:
+      - 'include/qemu/vrf.h'
+      - 'util/vrf.c'
+      - 'tests/unit/test-vrf.c'
+      - 'util/meson.build'
+      - 'tests/unit/meson.build'
+      - 'include/hw/core/cpu.h'
+      - 'include/hw/core/irq.h'
+      - 'include/system/memory.h'
+      - 'include/qemu/timer.h'
+      - 'include/block/block_int-common.h'
+      - 'accel/tcg/tcg-accel-ops-icount.c'
+      - 'system/memory.c'
+      - 'system/physmem.c'
+      - 'util/qemu-timer.c'
+      - 'hw/core/irq.c'
+      - 'block/io.c'
+      - 'block.c'
+      - 'scripts/vrf_benchmark.sh'
+      - 'scripts/vrf_qtest_benchmark.sh'
+  pull_request:
+    paths:
+      - 'include/qemu/vrf.h'
+      - 'util/vrf.c'
+      - 'tests/unit/test-vrf.c'
+      - 'util/meson.build'
+      - 'tests/unit/meson.build'
+      - 'include/hw/core/cpu.h'
+      - 'include/hw/core/irq.h'
+      - 'include/system/memory.h'
+      - 'include/qemu/timer.h'
+      - 'include/block/block_int-common.h'
+      - 'accel/tcg/tcg-accel-ops-icount.c'
+      - 'system/memory.c'
+      - 'system/physmem.c'
+      - 'util/qemu-timer.c'
+      - 'hw/core/irq.c'
+      - 'block/io.c'
+      - 'block.c'
+      - 'scripts/vrf_benchmark.sh'
+      - 'scripts/vrf_qtest_benchmark.sh'
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install meson
+      - run: ./configure --target-list=x86_64-softmmu --disable-docs --disable-gtk --disable-sdl --disable-werror
+      - run: meson compile -C build tests/unit/test-vrf
+      - run: meson test -C build test-vrf --print-errorlogs
+      - run: meson compile -C build tests/qtest/device-introspect-test
+      - run: QTEST_QEMU_BINARY=$PWD/build/qemu-system-x86_64 ./build/tests/qtest/device-introspect-test -m quick
+      - run: meson compile -C build tests/qtest/fw_cfg-test tests/qtest/drive_del-test qemu-system-x86_64
+      - run: sh scripts/vrf_qtest_benchmark.sh build vrf-qtest-results-ci.csv
+      - run: |
+          QEMU_VRF_HOTSPOT=1 QEMU_VRF_EVENT_DUMP=vrf-events-ci.json \
+            timeout 2 build/qemu-system-x86_64 -machine pc -accel tcg \
+            -display none -nodefaults -m 16M || test $? -eq 124
+          python3 -c 'import json; d=json.load(open("vrf-events-ci.json")); assert isinstance(d, list)'

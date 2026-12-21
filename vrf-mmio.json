@@ -1,0 +1,4 @@
+[
+  {"name":"apic-msi","reads":0,"writes":1,"errors":0,"p50_ns":1023,"p95_ns":1023,"p99_ns":1023},
+  {"name":"fwcfg","reads":842,"writes":3,"errors":0,"p50_ns":0,"p95_ns":511,"p99_ns":511}
+]
